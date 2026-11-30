@@ -1,0 +1,6 @@
+{
+  "name": "PRO CHESS GAME BY PROTIK",
+  "description": "PLAY • THINK • MASTER — Ultra-premium untimed professional chess platform featuring Grandmaster AI, customizable two-player local mode, tactical puzzles, opening explorer, and real-time engine analysis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

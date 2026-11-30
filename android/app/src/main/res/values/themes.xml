@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ProChess.App" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:statusBarColor">@color/royal_navy</item>
+        <item name="android:navigationBarColor">@color/deep_black</item>
+        <item name="android:windowBackground">@color/royal_navy</item>
+    </style>
+
+    <style name="Theme.ProChess.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/royal_navy</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_prochess_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.ProChess.App</item>
+    </style>
+</resources>
