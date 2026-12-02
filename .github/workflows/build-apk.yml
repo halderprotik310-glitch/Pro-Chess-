@@ -46,28 +46,27 @@ jobs:
           name: Pro-Chess-Game-Debug-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
 
-      - name: Decode Release Keystore (optional)
-        if: ${{ secrets.PROCHESS_KEYSTORE_BASE64 != '' }}
-        env:
-          KEYSTORE_B64: ${{ secrets.PROCHESS_KEYSTORE_BASE64 }}
-        run: |
-          echo "$KEYSTORE_B64" | base64 --decode > android/app/prochess-release.jks
-
       - name: Build Signed Release APK & AAB (optional)
-        if: ${{ secrets.PROCHESS_KEYSTORE_BASE64 != '' }}
         working-directory: android
         env:
-          PROCHESS_KEYSTORE_PATH: ${{ github.workspace }}/android/app/prochess-release.jks
+          KEYSTORE_B64: ${{ secrets.PROCHESS_KEYSTORE_BASE64 }}
           PROCHESS_KEYSTORE_PASSWORD: ${{ secrets.PROCHESS_KEYSTORE_PASSWORD }}
           PROCHESS_KEY_ALIAS: ${{ secrets.PROCHESS_KEY_ALIAS }}
           PROCHESS_KEY_PASSWORD: ${{ secrets.PROCHESS_KEY_PASSWORD }}
-        run: gradle assembleRelease bundleRelease --no-daemon
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 --decode > app/prochess-release.jks
+            export PROCHESS_KEYSTORE_PATH="$(pwd)/app/prochess-release.jks"
+            gradle assembleRelease bundleRelease --no-daemon
+          else
+            echo "No release keystore secret configured; skipping signed release build."
+          fi
 
       - name: Upload Signed Release APK & AAB
-        if: ${{ secrets.PROCHESS_KEYSTORE_BASE64 != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: Pro-Chess-Game-Release-APK-AAB
+          if-no-files-found: ignore
           path: |
             android/app/build/outputs/apk/release/app-release.apk
             android/app/build/outputs/bundle/release/app-release.aab
